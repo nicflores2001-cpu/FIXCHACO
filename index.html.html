@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIX CHACO — Servicio Técnico PC, Consolas y Mandos</title>
+  <meta name="description" content="Mantenimiento, reparación y optimización de PC, notebooks, consolas y mandos originales en Resistencia, Chaco." />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            pureBlack: '#000000',
+            pureWhite: '#FFFFFF',
+            subtleGray: '#666666',
+            borderGray: '#E5E5E5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #FFFFFF;
+      color: #000000;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle focus outline for monochrome aesthetic */
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: #000000;
+    }
+
+    /* Custom radio pill styling */
+    .stick-radio:checked + label {
+      background-color: #000000;
+      color: #FFFFFF;
+      border-color: #000000;
+    }
+
+    /* Toast transition */
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body class="bg-white text-black overflow-x-hidden">
+
+  <!-- 1. MINIMAL STICKY HEADER -->
+  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-borderGray">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+      <!-- Pure Typographic Wordmark -->
+      <a href="#inicio" class="text-lg sm:text-xl tracking-tight text-black whitespace-nowrap" aria-label="FIX CHACO Inicio">
+        <span class="font-extrabold">FIX</span> <span class="font-light">CHACO</span>
+      </a>
+
+      <!-- Anchor Links & Outlined Button -->
+      <nav class="flex items-center gap-4 sm:gap-8">
+        <a href="#servicios" class="hidden sm:inline-block text-xs font-medium uppercase tracking-widest text-subtleGray hover:text-black transition-colors">
+          Servicios
+        </a>
+        <a href="#sticks" class="hidden sm:inline-block text-xs font-medium uppercase tracking-widest text-subtleGray hover:text-black transition-colors">
+          Sticks
+        </a>
+        <a href="#cotizar" class="hidden sm:inline-block text-xs font-medium uppercase tracking-widest text-subtleGray hover:text-black transition-colors">
+          Cotizar
+        </a>
+        <a href="#cotizar" id="header-wa-btn" class="text-xs font-semibold px-4 py-2 rounded-full border border-black text-black hover:bg-black hover:text-white transition-colors whitespace-nowrap">
+          WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION (Solid Black) -->
+  <section id="inicio" class="bg-pureBlack text-pureWhite">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="max-w-3xl">
+        <p class="text-[11px] sm:text-xs font-light uppercase tracking-[0.2em] text-neutral-400 mb-6">
+          Resistencia, Chaco
+        </p>
+
+        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-6">
+          Mantenimiento y reparación técnica sin vueltas.
+        </h1>
+
+        <div class="w-full h-px bg-neutral-700 my-6"></div>
+
+        <p class="text-sm sm:text-base font-light text-neutral-200 tracking-wide mb-3">
+          PC &middot; Notebooks &middot; Consolas &middot; Mandos originales &middot; Resistencia, Chaco
+        </p>
+
+        <p class="text-xs sm:text-sm font-light text-neutral-400 mb-10">
+          Los precios varían según la gama de cada equipo.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 sm:gap-4">
+          <a href="#cotizar" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-black border border-white text-xs sm:text-sm font-semibold tracking-wide hover:bg-neutral-200 transition-colors">
+            Pedir presupuesto
+          </a>
+          <a href="#servicios" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-transparent text-white border border-white text-xs sm:text-sm font-light tracking-wide hover:bg-white hover:text-black transition-colors">
+            Ver servicios
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. ALCANCE / AVISO IMPORTANTE BANNER -->
+  <section class="bg-white border-b border-borderGray">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-5">
+      <div class="border border-black rounded-lg px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-black shrink-0">
+          Aviso importante
+        </span>
+        <p class="text-xs sm:text-sm font-normal text-black leading-relaxed">
+          Atendemos fallas de arranque (equipos que encienden con mensaje o pantalla de error). <strong class="font-bold">No reparamos equipos que directamente no encienden.</strong>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVICES GRID (White Background) -->
+  <section id="servicios" class="bg-white py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <!-- Section Header -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-subtleGray mb-2">
+            Catálogo técnico
+          </p>
+          <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-black">
+            Servicios especializados
+          </h2>
+        </div>
+        <p class="text-xs sm:text-sm font-light text-subtleGray max-w-sm">
+          Trabajo prolijo con turnos coordinados. Seleccioná una categoría para filtrar o consultá el listado completo.
+        </p>
+      </div>
+
+      <div class="w-full h-px bg-black mb-8"></div>
+
+      <!-- Category Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Filtrar servicios">
+        <button type="button" data-filter="all" class="service-tab px-4 py-2 rounded-full border border-black bg-black text-white text-xs font-semibold tracking-wide transition-colors">
+          Todos
+        </button>
+        <button type="button" data-filter="mantenimiento" class="service-tab px-4 py-2 rounded-full border border-borderGray text-black text-xs font-medium tracking-wide hover:border-black transition-colors">
+          Mantenimiento
+        </button>
+        <button type="button" data-filter="software" class="service-tab px-4 py-2 rounded-full border border-borderGray text-black text-xs font-medium tracking-wide hover:border-black transition-colors">
+          Software y Upgrades
+        </button>
+        <button type="button" data-filter="iphone" class="service-tab px-4 py-2 rounded-full border border-borderGray text-black text-xs font-medium tracking-wide hover:border-black transition-colors">
+          iPhone
+        </button>
+      </div>
+
+      <!-- Services Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+        <!-- Card 1: Mantenimiento -->
+        <article data-category="mantenimiento" class="service-card border border-black rounded-lg p-6 sm:p-8 flex flex-col justify-between bg-white">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-subtleGray">01 / Hardware</span>
+            </div>
+            <h3 class="text-xl font-bold text-black mb-2">Mantenimiento</h3>
+            <p class="text-xs font-light text-subtleGray mb-5 pb-5 border-b border-borderGray">
+              Limpieza profunda, cambio de pasta térmica y thermal pads según gama del equipo.
+            </p>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-black font-normal leading-relaxed">
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">PS5</strong> (metal líquido y thermal putty), <strong class="font-semibold">PS4, PS3</strong> (pasta térmica y thermal pads).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Xbox 360</strong> (pasta térmica).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Xbox One / One S / Series S y X</strong> (pasta térmica y thermal pads).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">PC de escritorio</strong> (pasta térmica).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Placas de video</strong> (pasta térmica y thermal pads).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Notebooks y consolas de mano</strong> (pasta térmica y thermal pads).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">MacBook</strong> (pasta térmica) y <strong class="font-semibold">Mandos</strong>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-borderGray">
+            <button type="button" onclick="selectQuoteCategory('Mantenimiento')" class="w-full py-2.5 px-4 rounded-full border border-black text-xs font-semibold text-black hover:bg-black hover:text-white transition-colors">
+              Cotizar mantenimiento
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 2: Software, Upgrades y Armado -->
+        <article data-category="software" class="service-card border border-black rounded-lg p-6 sm:p-8 flex flex-col justify-between bg-white">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-subtleGray">02 / Sistemas</span>
+            </div>
+            <h3 class="text-xl font-bold text-black mb-2">Software, Upgrades y Armado</h3>
+            <p class="text-xs font-light text-subtleGray mb-5 pb-5 border-b border-borderGray">
+              Optimización integral, sistemas operativos, mejoras de almacenamiento y armado a medida.
+            </p>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-black font-normal leading-relaxed">
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span>Instalación de <strong class="font-semibold">Windows 10/11, Linux</strong> y drivers oficiales.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span>Instalación de programas (<strong class="font-semibold">Word, AutoCAD, Photoshop, juegos</strong> y otros a petición).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Formateo</strong> (mantener archivos tiene costo adicional), optimización y traslado de archivos.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Actualización de BIOS</strong> (únicamente placas madre compatibles y funcionales con su procesador).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Fallas de arranque</strong> (cuando el equipo enciende con error).</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span>Instalación o cambio de <strong class="font-semibold">SSD / disco duro</strong>.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Armado de computadoras</strong> y asesoramiento de presupuesto.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-borderGray">
+            <button type="button" onclick="selectQuoteCategory('Software / Formateo / Upgrades')" class="w-full py-2.5 px-4 rounded-full border border-black text-xs font-semibold text-black hover:bg-black hover:text-white transition-colors">
+              Cotizar software o upgrade
+            </button>
+          </div>
+        </article>
+
+        <!-- Card 3: iPhone (únicamente) -->
+        <article data-category="iphone" class="service-card border border-borderGray hover:border-black transition-colors rounded-lg p-6 sm:p-8 flex flex-col justify-between bg-white">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-subtleGray">03 / Apple</span>
+            </div>
+            <h3 class="text-xl font-bold text-black mb-2">iPhone (únicamente)</h3>
+            <p class="text-xs font-light text-subtleGray mb-5 pb-5 border-b border-borderGray">
+              Servicios puntuales realizados únicamente bajo los modelos detallados a continuación.
+            </p>
+
+            <ul class="space-y-4 text-xs sm:text-sm text-black font-normal leading-relaxed">
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Desbloqueo</strong> hasta <strong class="font-semibold">iPhone 11</strong> y sus variantes únicamente.</span>
+              </li>
+              <li class="flex gap-2">
+                <span class="font-bold select-none">&mdash;</span>
+                <span><strong class="font-semibold">Actualización de iPhone</strong> con MacBook.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-8 pt-4 border-t border-borderGray">
+            <button type="button" onclick="selectQuoteCategory('iPhone hasta 11')" class="w-full py-2.5 px-4 rounded-full border border-black text-xs font-semibold text-black hover:bg-black hover:text-white transition-colors">
+              Consultar por iPhone
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE STICKS COMPARISON SECTION (Solid Black) -->
+  <section id="sticks" class="bg-pureBlack text-pureWhite py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-neutral-400 mb-2">
+          Mandos originales
+        </p>
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight mb-4">
+          Reparación de mandos y comparativa de sticks
+        </h2>
+        <p class="text-xs sm:text-sm font-light text-neutral-300 leading-relaxed">
+          Reparación de mandos originales (únicamente <strong class="font-semibold text-white">PS4, PS5 y Xbox todas las versiones</strong>): botones, membranas, puertos de carga, baterías y cambio de sticks.
+        </p>
+      </div>
+
+      <div class="w-full h-px bg-neutral-700 mb-10"></div>
+
+      <p class="text-xs font-light uppercase tracking-widest text-neutral-400 mb-6">
+        3 opciones de sticks para PS4, PS5, Xbox One y Series:
+      </p>
+
+      <!-- 3-Column Comparison Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- ALPS -->
+        <div class="border border-neutral-700 hover:border-white transition-colors rounded-lg p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">Opción 01</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight mb-1">ALPS</h3>
+            <p class="text-xs font-light uppercase tracking-wider text-neutral-300 mb-5 pb-5 border-b border-neutral-800">
+              Original de fábrica
+            </p>
+            <p class="text-xs sm:text-sm font-light text-neutral-300 leading-relaxed">
+              Potenciómetros con pistas de carbón que se desgastan. Son los mismos que vienen con el mando originalmente.
+            </p>
+          </div>
+          <div class="mt-8">
+            <button type="button" onclick="selectStickQuote('ALPS')" class="w-full py-2.5 px-4 rounded-full border border-neutral-500 text-xs font-medium text-white hover:bg-white hover:text-black hover:border-white transition-colors">
+              Elegir ALPS
+            </button>
+          </div>
+        </div>
+
+        <!-- Efecto Hall -->
+        <div class="border border-neutral-700 hover:border-white transition-colors rounded-lg p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">Opción 02</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight mb-1">Efecto Hall</h3>
+            <p class="text-xs font-light uppercase tracking-wider text-neutral-300 mb-5 pb-5 border-b border-neutral-800">
+              Magnéticos &middot; Mayor duración
+            </p>
+            <p class="text-xs sm:text-sm font-light text-neutral-300 leading-relaxed">
+              Menos precisos que los ALPS, pero magnéticos y mucho más duraderos.
+            </p>
+          </div>
+          <div class="mt-8">
+            <button type="button" onclick="selectStickQuote('Efecto Hall')" class="w-full py-2.5 px-4 rounded-full border border-neutral-500 text-xs font-medium text-white hover:bg-white hover:text-black hover:border-white transition-colors">
+              Elegir Efecto Hall
+            </button>
+          </div>
+        </div>
+
+        <!-- TMR -->
+        <div class="border border-white rounded-lg p-6 sm:p-8 flex flex-col justify-between bg-neutral-950">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-300">Opción 03</span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full border border-white text-white">Recomendado</span>
+            </div>
+            <h3 class="text-2xl font-bold tracking-tight mb-1">TMR</h3>
+            <p class="text-xs font-light uppercase tracking-wider text-neutral-200 mb-5 pb-5 border-b border-neutral-800">
+              Magnéticos &middot; Máxima precisión
+            </p>
+            <p class="text-xs sm:text-sm font-light text-neutral-200 leading-relaxed">
+              Más precisos que los anteriores y con menor consumo de energía.
+            </p>
+          </div>
+          <div class="mt-8">
+            <button type="button" onclick="selectStickQuote('TMR')" class="w-full py-2.5 px-4 rounded-full bg-white text-black border border-white text-xs font-semibold hover:bg-neutral-200 transition-colors">
+              Elegir TMR
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. INTERACTIVE QUOTE BUILDER TO WHATSAPP (White Background) -->
+  <section id="cotizar" class="bg-white py-20 sm:py-24">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl mb-10">
+        <p class="text-[11px] font-semibold uppercase tracking-[0.2em] text-subtleGray mb-2">
+          Presupuesto rápido
+        </p>
+        <h2 class="text-2xl sm:text-4xl font-bold tracking-tight text-black mb-3">
+          Armá tu consulta para WhatsApp
+        </h2>
+        <p class="text-xs sm:text-sm font-light text-subtleGray">
+          Completá los datos de tu equipo y te preparamos el mensaje exacto para responderte con el presupuesto estimado según la gama.
+        </p>
+      </div>
+
+      <div class="w-full h-px bg-black mb-10"></div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Form Column -->
+        <form id="quote-form" class="lg:col-span-7 space-y-6" onsubmit="return false;">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Nombre -->
+            <div>
+              <label for="nombre" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">
+                Nombre
+              </label>
+              <input type="text" id="nombre" placeholder="Ej: Lucas" class="w-full px-4 py-3 text-sm border border-borderGray rounded-lg bg-white text-black placeholder:text-neutral-400 transition-colors" />
+            </div>
+
+            <!-- Categoría -->
+            <div>
+              <label for="categoria" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">
+                Categoría
+              </label>
+              <select id="categoria" class="w-full px-4 py-3 text-sm border border-borderGray rounded-lg bg-white text-black transition-colors">
+                <option value="Mantenimiento">Mantenimiento</option>
+                <option value="Reparación de Mandos">Reparación de Mandos</option>
+                <option value="Software / Formateo / Upgrades">Software / Formateo / Upgrades</option>
+                <option value="Armado de PC">Armado de PC</option>
+                <option value="iPhone hasta 11">iPhone hasta 11</option>
+                <option value="Fallas de arranque">Fallas de arranque</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Equipo / Modelo exacto -->
+          <div>
+            <label for="equipo" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">
+              Equipo / Modelo exacto
+            </label>
+            <input type="text" id="equipo" placeholder="Ej: PS5, Notebook Lenovo IdeaPad, Mando DualSense" class="w-full px-4 py-3 text-sm border border-borderGray rounded-lg bg-white text-black placeholder:text-neutral-400 transition-colors" />
+          </div>
+
+          <!-- Dynamic Field: Sticks Selector -->
+          <div id="stick-options-wrap" class="hidden border border-borderGray rounded-lg p-5 bg-neutral-50">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-black mb-3">
+              Tipo de stick (opcional)
+            </span>
+            <div class="flex flex-wrap gap-2">
+              <div>
+                <input type="radio" name="stick_type" id="stick-none" value="No necesita cambio de stick" class="sr-only stick-radio" checked />
+                <label for="stick-none" class="inline-block cursor-pointer px-4 py-2 rounded-full border border-black text-xs font-medium transition-colors">
+                  No necesita cambio de stick
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="stick_type" id="stick-alps" value="ALPS" class="sr-only stick-radio" />
+                <label for="stick-alps" class="inline-block cursor-pointer px-4 py-2 rounded-full border border-black text-xs font-medium transition-colors">
+                  ALPS
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="stick_type" id="stick-hall" value="Efecto Hall" class="sr-only stick-radio" />
+                <label for="stick-hall" class="inline-block cursor-pointer px-4 py-2 rounded-full border border-black text-xs font-medium transition-colors">
+                  Efecto Hall
+                </label>
+              </div>
+              <div>
+                <input type="radio" name="stick_type" id="stick-tmr" value="TMR" class="sr-only stick-radio" />
+                <label for="stick-tmr" class="inline-block cursor-pointer px-4 py-2 rounded-full border border-black text-xs font-medium transition-colors">
+                  TMR
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dynamic Field: Keep Files Checkbox -->
+          <div id="files-option-wrap" class="hidden border border-borderGray rounded-lg p-4 bg-neutral-50">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="keep-files" class="mt-0.5 w-4 h-4 accent-black" />
+              <span class="text-xs sm:text-sm font-medium text-black">
+                Necesito mantener mis archivos (costo adicional)
+              </span>
+            </label>
+          </div>
+
+          <!-- Detalle o falla -->
+          <div>
+            <label for="detalle" class="block text-xs font-semibold uppercase tracking-wider text-black mb-2">
+              Detalle o falla
+            </label>
+            <textarea id="detalle" rows="3" placeholder="Contanos brevemente qué problema presenta o qué servicio buscás..." class="w-full px-4 py-3 text-sm border border-borderGray rounded-lg bg-white text-black placeholder:text-neutral-400 resize-y transition-colors"></textarea>
+          </div>
+
+          <!-- Mandatory Power-On Confirmation Checkbox -->
+          <div class="border border-black rounded-lg p-4">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input type="checkbox" id="confirm-power" class="mt-0.5 w-4 h-4 accent-black" />
+              <span class="text-xs sm:text-sm font-medium text-black leading-snug">
+                Mi equipo enciende (entiendo que no reparan equipos que no prenden).
+              </span>
+            </label>
+            <p id="power-error" class="hidden text-xs font-semibold text-black mt-2 pl-7">
+              &rarr; Confirmá esta casilla antes de enviar tu consulta.
+            </p>
+          </div>
+        </form>
+
+        <!-- Live Preview Column -->
+        <div class="lg:col-span-5">
+          <div class="border border-black rounded-lg p-6 sm:p-8 bg-white lg:sticky lg:top-24">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-borderGray">
+              <span class="text-[11px] font-bold uppercase tracking-[0.15em] text-black">
+                Vista previa del mensaje
+              </span>
+              <span class="text-[10px] font-light uppercase tracking-wider text-subtleGray">
+                WhatsApp
+              </span>
+            </div>
+
+            <pre id="message-preview" class="whitespace-pre-wrap font-sans text-xs sm:text-sm text-black leading-relaxed bg-neutral-50 border border-borderGray rounded-lg p-4 mb-6 min-h-[160px]"></pre>
+
+            <div class="space-y-3">
+              <button type="button" id="send-wa-btn" class="w-full py-3.5 px-6 rounded-full bg-black text-white border border-black text-xs sm:text-sm font-semibold tracking-wide hover:bg-neutral-800 transition-colors">
+                Enviar consulta por WhatsApp
+              </button>
+              <button type="button" id="copy-msg-btn" class="w-full py-3 px-6 rounded-full bg-white text-black border border-black text-xs font-semibold tracking-wide hover:bg-black hover:text-white transition-colors">
+                Copiar mensaje
+              </button>
+            </div>
+
+            <p class="text-[11px] font-light text-subtleGray text-center mt-4">
+              Atención con turno previo en Resistencia, Chaco.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MINIMAL FOOTER (Solid Black) -->
+  <footer class="bg-pureBlack text-pureWhite border-t border-neutral-800">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-12 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="text-center sm:text-left">
+        <div class="text-lg tracking-tight mb-1">
+          <span class="font-extrabold">FIX</span> <span class="font-light">CHACO</span>
+        </div>
+        <p class="text-xs font-light text-neutral-400">
+          Resistencia, Chaco &mdash; Atención con turno previo
+        </p>
+      </div>
+
+      <div class="flex items-center gap-6">
+        <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-light uppercase tracking-widest text-neutral-300 hover:text-white transition-colors">
+          Instagram
+        </a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="text-xs font-light uppercase tracking-widest text-neutral-300 hover:text-white transition-colors">
+          Facebook
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-black text-white border border-white px-5 py-2.5 rounded-full text-xs font-medium tracking-wide opacity-0 pointer-events-none translate-y-2">
+    Mensaje copiado al portapapeles
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    const WHATSAPP_NUMBER = "5493624000000"; // Reemplazar cuando tengan el chip de FIX CHACO
+
+    // DOM Elements
+    const nombreEl = document.getElementById('nombre');
+    const categoriaEl = document.getElementById('categoria');
+    const equipoEl = document.getElementById('equipo');
+    const detalleEl = document.getElementById('detalle');
+    const keepFilesEl = document.getElementById('keep-files');
+    const confirmPowerEl = document.getElementById('confirm-power');
+    const powerErrorEl = document.getElementById('power-error');
+    const stickWrap = document.getElementById('stick-options-wrap');
+    const filesWrap = document.getElementById('files-option-wrap');
+    const previewEl = document.getElementById('message-preview');
+    const sendBtn = document.getElementById('send-wa-btn');
+    const copyBtn = document.getElementById('copy-msg-btn');
+    const toastEl = document.getElementById('toast');
+
+    // Service Category Tabs
+    const tabButtons = document.querySelectorAll('.service-tab');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    tabButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        tabButtons.forEach((t) => {
+          t.classList.remove('bg-black', 'text-white', 'border-black');
+          t.classList.add('border-borderGray', 'text-black');
+        });
+        btn.classList.add('bg-black', 'text-white', 'border-black');
+        btn.classList.remove('border-borderGray');
+
+        serviceCards.forEach((card) => {
+          const cat = card.getAttribute('data-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Show Toast notification
+    function showToast(text) {
+      toastEl.textContent = text;
+      toastEl.classList.remove('opacity-0', 'translate-y-2', 'pointer-events-none');
+      setTimeout(() => {
+        toastEl.classList.add('opacity-0', 'translate-y-2', 'pointer-events-none');
+      }, 2400);
+    }
+
+    // Update dynamic fields visibility based on selected category
+    function toggleDynamicFields() {
+      const cat = categoriaEl.value;
+      if (cat === 'Reparación de Mandos') {
+        stickWrap.classList.remove('hidden');
+      } else {
+        stickWrap.classList.add('hidden');
+      }
+
+      if (cat === 'Software / Formateo / Upgrades') {
+        filesWrap.classList.remove('hidden');
+      } else {
+        filesWrap.classList.add('hidden');
+      }
+    }
+
+    // Build exact WhatsApp message
+    function buildMessage() {
+      const nombre = nombreEl.value.trim();
+      const categoria = categoriaEl.value;
+      const equipo = equipoEl.value.trim();
+      const detalle = detalleEl.value.trim();
+
+      let lines = ['Hola FIX CHACO, quiero pedir un presupuesto:'];
+      if (nombre) lines.push(`• Nombre: ${nombre}`);
+      lines.push(`• Categoría: ${categoria}`);
+      if (equipo) lines.push(`• Equipo / Modelo: ${equipo}`);
+
+      if (categoria === 'Reparación de Mandos') {
+        const selectedStick = document.querySelector('input[name="stick_type"]:checked');
+        if (selectedStick) {
+          lines.push(`• Sticks: ${selectedStick.value}`);
+        }
+      }
+
+      if (categoria === 'Software / Formateo / Upgrades' && keepFilesEl.checked) {
+        lines.push('• Archivos: Necesito mantener mis archivos (costo adicional)');
+      }
+
+      if (detalle) lines.push(`• Detalle: ${detalle}`);
+
+      if (confirmPowerEl.checked) {
+        lines.push('• Estado: Confirmo que el equipo enciende.');
+      }
+
+      return lines.join('\n');
+    }
+
+    // Refresh live preview box
+    function updatePreview() {
+      toggleDynamicFields();
+      previewEl.textContent = buildMessage();
+    }
+
+    // Helper functions for card buttons
+    function selectQuoteCategory(categoryName) {
+      categoriaEl.value = categoryName;
+      updatePreview();
+      document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+      equipoEl.focus();
+    }
+
+    function selectStickQuote(stickValue) {
+      categoriaEl.value = 'Reparación de Mandos';
+      const radio = document.querySelector(`input[name="stick_type"][value="${stickValue}"]`);
+      if (radio) radio.checked = true;
+      updatePreview();
+      document.getElementById('cotizar').scrollIntoView({ behavior: 'smooth' });
+      equipoEl.focus();
+    }
+
+    // Event Listeners
+    [nombreEl, categoriaEl, equipoEl, detalleEl, keepFilesEl, confirmPowerEl].forEach((el) => {
+      el.addEventListener('input', updatePreview);
+      el.addEventListener('change', updatePreview);
+    });
+
+    document.querySelectorAll('input[name="stick_type"]').forEach((radio) => {
+      radio.addEventListener('change', updatePreview);
+    });
+
+    confirmPowerEl.addEventListener('change', () => {
+      if (confirmPowerEl.checked) {
+        powerErrorEl.classList.add('hidden');
+      }
+    });
+
+    // Send to WhatsApp
+    sendBtn.addEventListener('click', () => {
+      if (!confirmPowerEl.checked) {
+        powerErrorEl.classList.remove('hidden');
+        confirmPowerEl.focus();
+        showToast('Confirmá que tu equipo enciende');
+        return;
+      }
+      powerErrorEl.classList.add('hidden');
+      const message = buildMessage();
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+
+    // Copy message fallback (execCommand for iframe compatibility)
+    copyBtn.addEventListener('click', () => {
+      const text = buildMessage();
+      try {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        document.execCommand('copy');
+        document.body.removeChild(temp);
+        showToast('Mensaje copiado al portapapeles');
+      } catch (err) {
+        showToast('No se pudo copiar el mensaje');
+      }
+    });
+
+    // Initialize preview on load
+    updatePreview();
+  </script>
+</body>
+</html>
